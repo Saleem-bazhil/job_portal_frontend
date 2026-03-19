@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  /* Backgrounds & Foregrounds */
+  --color-background: #FAFAFB;
+  /* Very Light Blue */
+  --color-foreground: #1E1F23;
+  /* Dark Gray / Charcoal */
+
+  /* Cards */
+  --color-card: #FFFFFF;
+  /* White */
+  --color-card-foreground: #1E1F23;
+  /* Dark Gray / Charcoal */
+  --color-card-glass: #F4F5F8;
+  /* Light Gray / Frosted Glass */
+
+  /* Popovers */
+  --color-popover: #FFFFFF;
+  /* White */
+  --color-popover-foreground: #1E1F23;
+  /* Dark Gray / Charcoal */
+
+  /* Primary Colors */
+  --color-primary: #2E7FFF;
+  /* Vivid Blue / Cobalt Blue */
+  --color-primary-foreground: #FFFFFF;
+  /* White */
+  --color-primary-glow: #4D93FF;
+  /* Sky Blue / Glow Blue */
+
+  /* Secondary Colors */
+  --color-secondary: #F2F2FF;
+  /* Pale Lavender / Light Blue */
+  --color-secondary-foreground: #1E1F23;
+  /* Dark Gray / Charcoal */
+
+  /* Muted Colors */
+  --color-muted: #EAEAF0;
+  /* Soft Gray / Muted Gray */
+  --color-muted-foreground: #737380;
+  /* Medium Gray / Slate Gray */
+
+  /* Accent Colors */
+  --color-accent: #9B4DFF;
+  /* Vivid Purple / Violet */
+  --color-accent-foreground: #FFFFFF;
+  /* White */
+
+  /* Success / Destructive */
+  --color-success: #228F59;
+  /* Green / Emerald */
+  --color-success-foreground: #FFFFFF;
+  /* White */
+  --color-destructive: #E74C51;
+  /* Red / Coral Red */
+  --color-destructive-foreground: #FFFFFF;
+  /* White */
+
+  /* Borders & Inputs */
+  --color-border: #D8D8E0;
+  /* Light Gray / Border Gray */
+  --color-input: #E5E5EB;
+  /* Pale Gray / Input Gray */
+  --color-ring: #2E7FFF;
+  /* Vivid Blue / Cobalt Blue */
+
+  /* Radius */
+  --color-radius: 0.75rem;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #2E7FFF, #9B4DFF);
+  /* Blue to Purple */
+  --gradient-hero: linear-gradient(180deg, #4D9BFF 0%, #5C7CFF 50%, #865EFF 100%);
+  /* Light Blue → Blue → Purple */
+  --gradient-card: linear-gradient(145deg, #F4F5F8, #F0F0FF);
+  /* Frosted Gray / Very Light Blue */
+
+  /* Shadows */
+  --shadow-glass: 0 8px 32px 0 rgba(102, 153, 255, 0.1);
+  /* Light Blue Shadow */
+  --shadow-glow: 0 0 30px rgba(77, 147, 255, 0.3);
+  /* Blue Glow */
+  --shadow-neu-1: 8px 8px 16px rgba(180, 180, 204, 0.4), -8px -8px 16px #FFFFFF;
+  /* Neumorphic Light Gray */
+  --shadow-neu-2: inset 4px 4px 8px rgba(180, 180, 204, 0.3), inset -4px -4px 8px #FFFFFF;
+  /* Neumorphic Inner Shadow */
+
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* Sidebar */
+  --sidebar-background: #FAFAFB;
+  /* Very Light Blue */
+  --sidebar-foreground: #434343;
+  /* Dark Gray / Charcoal */
+  --sidebar-primary: #1A1B1C;
+  /* Almost Black / Charcoal */
+  --sidebar-primary-foreground: #FAFAFB;
+  /* Very Light Blue */
+  --sidebar-accent: #F4F4F4;
+  /* Light Gray */
+  --sidebar-accent-foreground: #1A1B1C;
+  /* Almost Black / Charcoal */
+  --sidebar-border: #E3E3E8;
+  /* Light Gray / Border */
+  --sidebar-ring: #92C0FF;
+  /* Sky Blue / Accent Ring */
+}
+
+@layer utilities {
+  .gradient-back {
+    background: var(--gradient-hero);
+  }
+
+  .background-image {
+    background-image: url('./assets/hero-background.jpg');
+    z-index: -10;
+    background-size: cover;
+  }
+
+  .gradient-color-btn {
+    background: var(--gradient-primary);
+    color: var(--color-primary-foreground);
+    /* white text */
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+    color: var(--color-primary-foreground);
+    /* white text */
+    border-radius: var(--color-radius);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-xl bg-white/70 dark:bg-card-glass/70 shadow-[var(--shadow-glass)];
+  }
+
+  .nav-link {
+    @apply text-sm font-medium hover:text-primary;
+    transition: var(--transition-smooth);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
